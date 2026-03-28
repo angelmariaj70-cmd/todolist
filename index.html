@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo List</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background-color: rgb(233, 164, 217);
+}
+
+.todo-img{
+  background-image: url("https://media.istockphoto.com/id/1193476717/photo/male-hands-making-a-to-do-list-in-a-notebook-over-an-office-desk.jpg?s=612x612&w=0&k=20&c=8DNkIq4K2W-AmeWes4436EDbjRwltEOUt3FIjY4ubVw=");
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h1 class="text-center mb-4"><b>MY TODO LIST</b></h1>
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="todo-img mb-3"></div>
+
+<div class="input-group">
+<input type="text" id="activity" class="form-control" placeholder="Enter your task">
+<button class="btn btn-success" onclick="add()">Add</button>
+</div>
+
+<div id="result" class="mt-4"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function add(){
+
+let con = prompt("enter your plan ");
+
+if(con.length==0 || con==""){
+  alert("Please fill the form");
+  return;
+}
+
+let jk = document.getElementById('result').innerHTML;
+
+document.getElementById('result').innerHTML =
+jk + `<p class="d-flex justify-content-between border p-2 rounded">
+${con} 
+<button class="btn btn-danger btn-sm" onclick="del(this)">Delete</button>
+</p>`;
+
+}
+
+function del(btn){
+btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
